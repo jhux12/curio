@@ -332,7 +332,7 @@ $('updbtn').addEventListener('click', async () => {
   const btn = $('updbtn');
   try {
     if (updState === 'restart') {
-      btn.disabled = true; btn.textContent = 'Restarting…');
+      btn.disabled = true; btn.textContent = 'Restarting…';
       await api('/restart', {});
       holdNote('Curio is restarting in a new window and tab. You can close this tab.');
       return;
@@ -419,7 +419,7 @@ async function livePoll() {
     $('status').textContent = '● Disconnected';
     $('note').textContent = 'The room stopped. Start it again with Start Curio Room.bat.';
     $('send').disabled = true;
-  } finally { setTimeout(livePoll, 900); }
+  } finally { setTimeout(livePoll, busy ? 350 : 900); }
 }
 if (live) { memories.length = 0; renderMemoryLive(); livePoll(); }
 

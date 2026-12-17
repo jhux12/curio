@@ -1215,10 +1215,7 @@ def respond(state, memories, user_text):
     m["social"] = min(1.0, m["social"] + 0.1)
     m["energy"] = min(1.0, m["energy"] + 0.05)
     state["current_thread"] = reply
-    try:
-        update_facts(state, memories)
-    except requests.RequestException:
-        pass
+    state["_facts_due"] = True  # done right after the reply is shown, so you don't wait for it
     save_state(state)
     return reply
 
@@ -1529,6 +1526,14 @@ def step(state, memories, emit):
             pass
     while not inbox.empty():
         emit("reply", respond(state, memories, inbox.get()))
+    if state.pop("_facts_due", False) and inbox.empty():
+        try:
+            update_facts(state, memories)
+            save_state(state)
+        except (requests.RequestException, ValueError):
+            pass
+        if not inbox.empty():  # they wrote again meanwhile: answer that first
+            return 0
 
     if is_night(state):
         if not state.get("resting"):
