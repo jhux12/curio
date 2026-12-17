@@ -1,14 +1,15 @@
 {
- "version": "1.2.5",
- "notes": "Opens the room in your browser more reliably, especially on Mac.",
+ "version": "1.2.6",
+ "notes": "Adds Start Fresh, which gives Curio a brand-new mind and keeps the old one in an 'old minds' folder.",
  "files": {
   "mind.py": "5e3ea30de6c95220fa12331afe2841af6bde1bb5947ed6a96f0b58ad794e85ce",
-  "room_server.py": "cd2abc635c38a3787201925e1ff914d8bb540064e5b631c11292462ae5eef560",
+  "room_server.py": "a0379e9003d83f05f26e19eec942d48fc43a0598870baeb51043dff5b59fca59",
   "companion.pyw": "8a19f4ff55d249890cb38ef02d15b35f4737c72a2db1fa8459f8ae445c89120b",
   "room/room.html": "4bc0256060920e9a49416ae2bc06638b66bf49ec40ecb5bffdc2a6b7014e865b",
   "setup.bat": "4c5fee0f791867e4538318ea1277530aa667e59a8ea6308576b65b1d2ef25fb1",
   "Start Curio Room.bat": "b536dca5264afd47eeffe22a23712519a8519b64b0eab696394931fc7114cfb2",
   "Start Companion.bat": "01c97f6ca73e863c06b667acbdc28808674b747c9db066ddf934e79fd4dad744",
-  "START HERE.txt": "deaecb343f36be08647b3ced20b2085350b24dd7d3ba81b29497bb6ec8348277"
+  "START HERE.txt": "deaecb343f36be08647b3ced20b2085350b24dd7d3ba81b29497bb6ec8348277",
+  "Start Fresh.bat": "c599dd6e9646687e397b3c497c6b13f9ffcb2cd92432c51d966a910b6538a339"
  }
 }
