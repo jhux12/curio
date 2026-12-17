@@ -121,10 +121,12 @@ def save_config():
 
 # ---------------- updates ----------------
 VERSION_FILE = HERE / "VERSION"
-UPDATE_URL = "https://raw.githubusercontent.com/jhux12/curio/main/"
+UPDATE_URL = ("https://raw.githubusercontent.com/jhux12/curio-mac/main/" if sys.platform == "darwin"
+              else "https://raw.githubusercontent.com/jhux12/curio/main/")
 # Only Curio's own program files can be updated. Never config.json (your keys) or the mind folder (memories).
 UPDATABLE = {"mind.py", "room_server.py", "companion.pyw", "room/room.html", "setup.bat", "Start Curio Room.bat",
-             "Start Companion.bat", "START HERE.txt"}
+             "Start Companion.bat", "START HERE.txt", "setup.command", "Start Curio Room.command",
+             "Start Companion.command", "START HERE (Mac).txt"}
 PENDING = {}
 
 
@@ -177,6 +179,8 @@ def install_update():
         target.parent.mkdir(parents=True, exist_ok=True)
         tmp = target.with_name(target.name + ".new")
         tmp.write_bytes(data)
+        if name.endswith(".command"):
+            os.chmod(tmp, 0o755)  # Mac launchers must stay double-clickable
         os.replace(tmp, target)
     VERSION_FILE.write_text(PENDING["version"], encoding="utf-8")
     return {"ok": True, "version": PENDING["version"], "files": len(fresh)}
@@ -189,10 +193,13 @@ def restart_soon(server):
         time.sleep(1.5)
         if mind._instance:
             mind._instance.close()
-        flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
-        subprocess.Popen([sys.executable, str(HERE / "room_server.py")], cwd=str(HERE), creationflags=flags)
-        server.shutdown()
-        os._exit(0)
+        server.server_close()
+        if os.name == "nt":  # Windows: a fresh black window
+            subprocess.Popen([sys.executable, str(HERE / "room_server.py")], cwd=str(HERE),
+                             creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            os._exit(0)
+        os.chdir(HERE)  # Mac/Linux: restart in place, in the same Terminal window
+        os.execv(sys.executable, [sys.executable, str(HERE / "room_server.py")])
     threading.Thread(target=go, daemon=True).start()
 
 
