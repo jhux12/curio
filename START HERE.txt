@@ -1,0 +1,24 @@
+CURIO: a little AI that lives on your PC
+
+Curio is always awake. It thinks on its own, reads tech news, makes up riddles and stories,
+works on its own investigations, forms likes and wishes, and remembers you.
+It lives in a small room you can watch, and it can talk out loud.
+
+SETUP (about 10 minutes, Windows)
+1. Double-click setup.bat
+   - If it says Python or Ollama is missing, say Y and let it install them,
+     then run setup.bat again when it tells you to.
+2. When setup finishes, Curio's room opens in your browser.
+   A small black window opens too. Leave it open: that window IS Curio.
+   Close it to turn Curio off.
+3. Click anywhere on the page once so Curio is allowed to talk out loud.
+
+EVERY TIME AFTER
+- Double-click "Start Curio Room.bat".
+
+GOOD TO KNOW
+- Curio starts out not knowing anything about you, not even your name. Just talk to it.
+- Everything it remembers stays on this PC, in the "mind" folder.
+  Delete that folder to start Curio over from scratch.
+- Its AI costs are already covered (there's a daily cap).
+- If something breaks, the black window says what. Send a screenshot.

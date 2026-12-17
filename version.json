@@ -1,0 +1,14 @@
+{
+ "version": "1.2.0",
+ "notes": "Curio now says something when it wakes up, a new Curio starts without a name and finds its own, and its walking around in the room is more reliable.",
+ "files": {
+  "mind.py": "623fed97dcf743dddaaa5f98fcc83801547e1426da89bc7dbe85cd3d1615c1d0",
+  "room_server.py": "3d733bbf13e509f4690d20b9d44ee27628a1174d63380425e26ca8e8263e2a40",
+  "companion.pyw": "8a19f4ff55d249890cb38ef02d15b35f4737c72a2db1fa8459f8ae445c89120b",
+  "room/room.html": "b3619b2d91826da7c62094c375ae51c086606cf620bc055b7ec4bd30b864c744",
+  "setup.bat": "4c5fee0f791867e4538318ea1277530aa667e59a8ea6308576b65b1d2ef25fb1",
+  "Start Curio Room.bat": "b536dca5264afd47eeffe22a23712519a8519b64b0eab696394931fc7114cfb2",
+  "Start Companion.bat": "01c97f6ca73e863c06b667acbdc28808674b747c9db066ddf934e79fd4dad744",
+  "START HERE.txt": "deaecb343f36be08647b3ced20b2085350b24dd7d3ba81b29497bb6ec8348277"
+ }
+}
